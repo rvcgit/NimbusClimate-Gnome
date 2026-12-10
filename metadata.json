@@ -1,0 +1,12 @@
+{
+  "uuid": "nimbuscore-weather@aarvicee",
+  "name": "NimbusCore Weather",
+  "description": "Weather and air-quality dashboard powered by the NimbusCore Python engine.",
+  "version": 1,
+  "shell-version": [
+    "48",
+    "49",
+    "50",
+    "51"
+  ]
+}

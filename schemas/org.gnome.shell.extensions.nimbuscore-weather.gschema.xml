@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.nimbuscore-weather"
+          path="/org/gnome/shell/extensions/nimbuscore-weather/">
+
+    <key name="panel-icon-size" type="i">
+      <default>22</default>
+      <summary>Panel weather icon size</summary>
+      <description>Size of the weather icon in the GNOME top panel.</description>
+    </key>
+
+    <key name="show-panel-temperature" type="b">
+      <default>true</default>
+      <summary>Show panel temperature</summary>
+    </key>
+
+    <key name="popup-icon-size" type="i">
+      <default>48</default>
+      <summary>Popup weather icon size</summary>
+    </key>
+
+    <key name="refresh-interval" type="i">
+      <default>60</default>
+      <summary>Dashboard refresh interval</summary>
+    </key>
+
+    <key name="temperature-unit" type="s">
+      <default>'celsius'</default>
+      <summary>Temperature display unit</summary>
+    </key>
+
+    <key name="show-moon-phase" type="b">
+      <default>true</default>
+      <summary>Show moon phase</summary>
+    </key>
+
+    <key name="show-aqi-details" type="b">
+      <default>true</default>
+      <summary>Show air quality details</summary>
+    </key>
+
+  </schema>
+</schemalist>
