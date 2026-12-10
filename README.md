@@ -94,6 +94,20 @@ HOME/
         └── nimbuscore-weather/
             └── weather_snapshot.json
 ```
+
+## Install Instructions
+Clone the repository and rename to shell conventions
+```bash
+git clone https://github.com/rvcgit/NimbusClimate-Gnome ~/.local/share/gnome-shell/extensions/ &&
+mv ~/.local/share/gnome-shell/extensions/NimbusClimate-Gnome ~/.local/share/gnome-shell/extensions/nimbuscore-weather@aarvicee
+```
+Place the weather_air_engine to $PATH [ i suggest `~/.bin`  ]
+```bash
+mkdir -p ~/.bin
+cp ~/.local/share/gnome-shell/extensions/engine/weather_air_engine.py ~/.bin/
+chmod a+x ~/.bin/weather_air_engine.py
+```
+
 ## Dependencies
 
 1. Python 3
