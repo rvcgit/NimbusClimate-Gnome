@@ -101,10 +101,10 @@ Clone the repository and rename to shell conventions
 git clone https://github.com/rvcgit/NimbusClimate-Gnome ~/.local/share/gnome-shell/extensions/ &&
 mv ~/.local/share/gnome-shell/extensions/NimbusClimate-Gnome ~/.local/share/gnome-shell/extensions/nimbuscore-weather@aarvicee
 ```
-Place the weather_air_engine to $PATH [ i suggest `~/.bin`  ]
+Place the weather_air_engine to $PATH [ i use `~/.bin`  ]
 ```bash
 mkdir -p ~/.bin
-cp ~/.local/share/gnome-shell/extensions/engine/weather_air_engine.py ~/.bin/
+cp ~/.local/share/gnome-shell/extensions/nimbuscore-weather@aarvicee/engine/weather_air_engine.py ~/.bin/
 chmod a+x ~/.bin/weather_air_engine.py
 ```
 
