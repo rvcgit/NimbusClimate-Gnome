@@ -108,7 +108,7 @@ chmod a+x ~/.bin/weather_air_engine.py
 ```
 # For Automated Install; Open terminal and run the `install.sh` from the extension directory; the script automatically checks for dependencies, installs and activates.
 ```bash
-cd ~/.local/share/gnome-shell/extensions/nimbuscore-weather@aarvicee
+cd ~/.local/share/gnome-shell/extensions/nimbuscore-weather@aarvicee &&
 chmod a+x install.sh && ./install.sh
 ```
 # For Automatic removal; Open terminal and run the `uninstall.sh` from the extension directory; script cleanly removes but the dependencies python, requests and fonts are retained
