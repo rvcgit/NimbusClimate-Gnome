@@ -71,7 +71,7 @@ Start the launcher:
 The launcher continues running until stopped. The interval is the sleep time after each engine run, so the actual time between refresh starts will also include the time taken by the engine.
 
 ## Nimbus in action
-
+Tested on GNOME 48 and 51; Declared compatible with 48-51.
 ![Nimbus Climate Popup](images/preview_popup.png)
 
 ## Directory Structure
