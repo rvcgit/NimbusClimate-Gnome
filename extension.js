@@ -183,7 +183,15 @@ _updatePopup() {
         'Clouds': 'The clouds are plotting something...',
         'Rain': 'Rain has entered the chat...',
         'Thunderstorm': 'The sky is having a tantrum...',
-        'Snow': 'The sky is making snow angels...'
+        'Snow': 'The sky is making snow angels...',
+        'New Moon': 'The night keeps a secret...',
+        'Waxing Crescent': 'A little light finds its way...',
+        'First Quarter': 'Halfway between mystery and brilliance...',
+        'Waxing Gibbous': 'The night is gathering its glow...',
+        'Full Moon': 'Tonight, the Moon takes centre stage...',
+        'Waning Gibbous': 'Even brilliance learns to rest...',
+        'Last Quarter': 'Every ending carries a beginning...',
+        'Waning Crescent': 'A quiet farewell to the night...'
     };
 
     const key = Object.keys(taglines).find(
@@ -225,22 +233,43 @@ _updatePopup() {
             : 'Forecast unavailable'
     );
 
-    // Lunar Watch
+// Lunar Watch
     const lunar = data.lunar_watch ?? {};
-    const newMoon = lunar.new_moon ?? {};
-    const fullMoon = lunar.full_moon ?? {};
+    const newMoon = lunar.new_moon;
+    const fullMoon = lunar.full_moon;
 
-    const newMoonText = newMoon.countdown
-        ? `🌑 ${newMoon.event}: ${newMoon.countdown}\n${newMoon.tagline ?? ''}`
-        : '🌑 New Moon: Unavailable';
+    const moonText = data.moon ?? '';
 
-    const fullMoonText = fullMoon.countdown
-        ? `🌕 ${fullMoon.event}: ${fullMoon.countdown}\n${fullMoon.tagline ?? ''}`
-        : '🌕 Full Moon: Unavailable';
+    const phaseNames = [
+        'Waxing Crescent',
+        'First Quarter',
+        'Waxing Gibbous',
+        'Full Moon',
+        'Waning Gibbous',
+        'Last Quarter',
+        'Waning Crescent',
+        'New Moon'
+    ];
 
-    this._popupLabels.lunarDetails.set_text(
-        `${newMoonText}\n\n${fullMoonText}`
+    const phaseKey = phaseNames.find(
+        phase => moonText.toLowerCase().includes(phase.toLowerCase())
     );
+
+    let lunarText;
+
+    if (newMoon) {
+        lunarText =
+            `🌑 ${newMoon.event}: ${newMoon.countdown}\n${taglines['New Moon']}`;
+    } else if (fullMoon) {
+        lunarText =
+            `🌕 ${fullMoon.event}: ${fullMoon.countdown}\n${taglines['Full Moon']}`;
+    } else if (phaseKey) {
+        lunarText = `${moonText}\n${taglines[phaseKey]}`;
+    } else {
+        lunarText = 'Moon phase unavailable';
+    }
+
+    this._popupLabels.lunarDetails.set_text(lunarText);
 }
 
     _updateLabel() {
