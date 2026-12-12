@@ -116,9 +116,22 @@ chmod +x "$HOME/.bin/weather_air_engine.py"
 # Create Nimbus launcher
 cat > "$HOME/.bin/nimbus_start.sh" <<'EOF'
 #!/usr/bin/env sh
+
+ENGINE="$HOME/.bin/weather_air_engine.py"
+
 while true; do
-	python3 "$HOME/.bin/weather_air_engine.py --once"
-	sleep 900
+    # Wait until internet connectivity is available
+    until curl -fsS --connect-timeout 5 --max-time 10 \
+        https://www.google.com/generate_204 >/dev/null 2>&1
+    do
+        sleep 60
+    done
+
+    # Refresh climate data
+    python3 "$ENGINE" --once
+
+    # Wait 15 minutes before next refresh
+    sleep 900
 done
 EOF
 
